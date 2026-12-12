@@ -24,7 +24,7 @@ A verifier checks every checkpoint and every published document, and refuses the
 
 ## What goes in
 
-There is no public submission (spec 7.1): the operator decides what is appended. Nothing is ever removed or rewritten; a document is taken back only by a withdrawal appended after it.
+There is no public submission (spec 7.1): the operator decides what is appended. Witnesses add cosignatures by pull request, and the log check on each one refuses any change but added cosignatures. Nothing is ever removed or rewritten; a document is taken back only by a withdrawal appended after it.
 
 ## Witnesses
 

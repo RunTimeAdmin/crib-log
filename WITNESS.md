@@ -35,7 +35,7 @@ You need git, the [GitHub CLI](https://cli.github.com/) signed in, and Go 1.27.5
    git -C ~/crib-witness/crib-log remote add upstream https://github.com/RunTimeAdmin/crib-log.git
    ```
 
-4. Pick a witness name: your GitHub login works (no spaces or `+`). Open an issue here with the name and your public key. Also put the key somewhere only you control, such as your GitHub profile, so readers can check it is yours and not just the operator's word.
+4. Pick a witness name: your GitHub login works (no spaces or `+`). Open an issue here with the name and your public key. Also put the key somewhere only you control, such as your GitHub profile, so readers can check it is yours and not just the operator's word. The operator adds you to [witnesses.txt](witnesses.txt), and from then on the log check verifies your cosignatures.
 
 ## Each run
 
@@ -69,7 +69,7 @@ gh pr create --repo RunTimeAdmin/crib-log --head "$(gh api user --jq .login):cos
 
 The state file and its `.lock` stay in `~/crib-witness`, never in the log. Back up the state file: it is how your witness remembers what it already cosigned.
 
-The operator merges your pull request. The operator cannot forge your cosignature, only leave it out, and leaving it out stops your next run with a message saying so.
+Each pull request runs the **log check** ([.github/check_log.py](.github/check_log.py), with an independent reader pinned from the Crib repo). It fails unless the change only adds cosignatures to `checkpoints/` and `fresh/`, removes nobody's evidence, and leaves a valid log; cosignatures of registered witnesses must verify. The operator merges only when it passes. The operator cannot forge your cosignature, only leave it out, and leaving it out stops your next run with a message saying so.
 
 ## When a run refuses
 

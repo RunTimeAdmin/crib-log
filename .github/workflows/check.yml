@@ -1,0 +1,52 @@
+# Checks every push to main and every pull request. Pull requests come from witnesses' forks,
+# so this runs as pull_request_target: the workflow and check_log.py always come from main,
+# and the pull request's merge result is only read as data, never run. The token is read-only
+# and no secrets are used. Actions are pinned to full commit SHAs (version in the comment).
+name: log check
+
+on:
+  pull_request_target:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: log readable, witness changes only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: checkout main (the checker and the base tree)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: base
+          persist-credentials: false
+      - name: checkout the pull request's merge result, as data
+        if: github.event_name == 'pull_request_target'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+          path: merged
+          persist-credentials: false
+      - name: checkout the independent reader (xverify.py), pinned
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: RunTimeAdmin/cribprotocol
+          ref: f89c46cdc682f85c680e7c26433b89befc38de05
+          path: crib
+          sparse-checkout: scripts/xverify.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: install
+        run: python -m pip install --disable-pip-version-check cryptography==46.0.7
+      - name: check main
+        if: github.event_name == 'push'
+        run: python -I base/.github/check_log.py --xverify crib/scripts/xverify.py --log base
+      - name: check the pull request
+        if: github.event_name == 'pull_request_target'
+        run: python -I base/.github/check_log.py --xverify crib/scripts/xverify.py --log merged --base base

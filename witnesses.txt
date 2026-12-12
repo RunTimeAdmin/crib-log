@@ -1,0 +1,2 @@
+# Registered witnesses of cribprotocol.com/log/test-1: one "<name> ed25519:<hex>" per line.
+# The log check verifies their cosignatures on every pull request. See WITNESS.md.
