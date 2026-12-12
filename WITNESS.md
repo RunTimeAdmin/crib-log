@@ -15,7 +15,7 @@ You need git, the [GitHub CLI](https://cli.github.com/) signed in, and Go 1.27.5
 1. Install `crib`, pinned to a reviewed commit:
 
    ```
-   go install github.com/RunTimeAdmin/cribprotocol/cmd/crib@8d2ba10e2b29a33ef9f5b8e1ab332a3e3a5bc610
+   go install github.com/RunTimeAdmin/cribprotocol/cmd/crib@fa58fecaa98f3c29dd2549851dc51dc78702cbf0
    ```
 
 2. Make a folder for the witness, outside any repository, and a key in it:
@@ -78,8 +78,9 @@ Don't work around it: a refusal is the alarm you are there to raise. Open an iss
 - *not signed by the pinned log key*, *origin is ..., this witness watches ...*: this is not the log you agreed to watch.
 - *entries.txt does not match the latest checkpoint*, *log shrank from ... entries*, *history was rewritten*: the log was rewritten.
 - *state file belongs to a different log or log key*: your state file is for another log; check your settings.
-- *the checkpoint this witness cosigned last time ... is gone*, *cosignature ... has been removed*: your evidence was taken out (or your last pull request was closed without merging).
-- *the clock reads ..., before this witness's last cosignature*: fix your clock; nothing is wrong with the log.
+- *the checkpoint this witness cosigned last time ... is gone*: your evidence was taken out.
+- *cosignature ... has been removed*, or *has been replaced by a line ... that does not verify*: your evidence was taken out or damaged, or your last pull request was closed without merging. If it was only the pull request, rerun once with `--resubmit`: it puts your cosignature back from your state file, with its original time, and you open a new pull request. Never add `--resubmit` to the daily script.
+- *the clock reads ..., before this witness's last cosignature at T*, or *more than 48 hours after* it: check this machine's clock first. If it was wrong, fix it, and nothing is wrong with the log. If it is right (your clock was ahead when you made the last cosignature, or the witness simply has not run for two days), rerun once with `--clock-checked T`, using the time from the message. It must match exactly, so a copy left in the script cannot pass a later jump.
 
 ## Stopping
 
