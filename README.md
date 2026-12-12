@@ -28,4 +28,4 @@ There is no public submission (spec 7.1): the operator decides what is appended.
 
 ## Witnesses
 
-None yet. Until someone other than the operator cosigns, this log gives no time bounds. To witness it, open an issue.
+None yet. Until someone other than the operator cosigns, this log gives no time bounds. To witness it, see [WITNESS.md](WITNESS.md).
