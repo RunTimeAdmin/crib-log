@@ -1,6 +1,6 @@
 # crib-log
 
-The Crib Protocol project's witness log, origin `cribprotocol.com/log/1`. It holds signed checkpoints and the sidecars and withdrawals they cover, laid out as in [spec section 7.1](https://cribprotocol.com/spec.html#71-entries-and-checkpoints):
+**Test log.** The Crib Protocol project's test witness log, origin `cribprotocol.com/log/test-1`. It holds signed checkpoints and the sidecars and withdrawals they cover, laid out as in [spec section 7.1](https://cribprotocol.com/spec.html#71-entries-and-checkpoints):
 
 - `entries.txt`: one entry per line, the SHA-256 of each document's signed payload
 - `checkpoints/<size>`: the log operator's signed checkpoint for each size, with witness cosignatures
@@ -9,12 +9,14 @@ The Crib Protocol project's witness log, origin `cribprotocol.com/log/1`. It hol
 
 Log operator key: `ed25519:f275631534b7859a3700112e2911816b81ddb97e0b0f7fd576c7f27d12e89349`. Check it against [cribprotocol.com/keys.html](https://cribprotocol.com/keys.html) and [KEYS.md](https://github.com/RunTimeAdmin/cribprotocol/blob/main/KEYS.md) before you trust it.
 
+This log is for testing the tools against a public repository. Its key will be replaced, and the real log will start under a new origin, `cribprotocol.com/log/1`. Do not rely on anything here.
+
 ## Reading it
 
 Clone this repository and point `crib verify --log` at it, with these lines in your policy:
 
 ```
-log cribprotocol.com/log/1 ed25519:f275631534b7859a3700112e2911816b81ddb97e0b0f7fd576c7f27d12e89349
+log cribprotocol.com/log/test-1 ed25519:f275631534b7859a3700112e2911816b81ddb97e0b0f7fd576c7f27d12e89349
 witness <name> ed25519:<a witness key you trust>
 ```
 
