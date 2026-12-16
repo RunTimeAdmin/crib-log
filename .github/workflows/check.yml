@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: RunTimeAdmin/cribprotocol
-          ref: f89c46cdc682f85c680e7c26433b89befc38de05
+          ref: d12156f527f3645ef6b8fdd5ba60489222bc3fab
           path: crib
           sparse-checkout: scripts/xverify.py
           sparse-checkout-cone-mode: false

@@ -15,7 +15,7 @@ You need git, the [GitHub CLI](https://cli.github.com/) signed in, and Go 1.27.5
 1. Install `crib`, pinned to a reviewed commit:
 
    ```
-   go install github.com/RunTimeAdmin/cribprotocol/cmd/crib@fa58fecaa98f3c29dd2549851dc51dc78702cbf0
+   go install github.com/RunTimeAdmin/cribprotocol/cmd/crib@d12156f527f3645ef6b8fdd5ba60489222bc3fab
    ```
 
 2. Make a folder for the witness, outside any repository, and a key in it:
@@ -69,7 +69,7 @@ gh pr create --repo RunTimeAdmin/crib-log --head "$(gh api user --jq .login):cos
 
 The state file and its `.lock` stay in `~/crib-witness`, never in the log. Back up the state file: it is how your witness remembers what it already cosigned.
 
-Each pull request runs the **log check** ([.github/check_log.py](.github/check_log.py), with an independent reader pinned from the Crib repo). It fails unless the change only adds cosignatures to `checkpoints/` and `fresh/`, removes nobody's evidence, and leaves a valid log; cosignatures of registered witnesses must verify. The operator merges only when it passes. The operator cannot forge your cosignature, only leave it out, and leaving it out stops your next run with a message saying so.
+Each pull request runs the **log check** ([.github/check_log.py](.github/check_log.py), with an independent reader pinned from the Crib repo). It fails unless the change only adds cosignatures to `checkpoints/` and `fresh/`, removes nobody's evidence, and leaves a valid log. Cosignatures of registered witnesses must verify. In `fresh/`, your daily refresh replaces your last one, and only a later one may. The operator merges only when it passes. The operator cannot forge your cosignature, only leave it out, and leaving it out stops your next run with a message saying so.
 
 ## When a run refuses
 
