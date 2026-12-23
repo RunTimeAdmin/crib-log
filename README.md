@@ -28,7 +28,7 @@ There is no public submission (spec 7.1): the operator decides what is appended.
 
 ## Witnesses
 
-This log is on the [witness-network.org](https://witness-network.org/) testing list. The same five witnesses that follow that list cosigned checkpoint 2 on 2026-12-20 and checkpoint 3 on 2026-12-23. Checkpoints 0 and 1 have none.
+This log is on the [witness-network.org](https://witness-network.org/) testing list. The same five witnesses that follow that list cosigned checkpoint 2 on 2026-12-20 and checkpoints 3 and 4 on 2026-12-23. Checkpoints 0 and 1 have none.
 
 ```
 witness rgdd.se/poc-witness ed25519:28c92a5a3a054d317c86fc2eeb6a7ab2054d6217100d0be67ded5b74323c5806
