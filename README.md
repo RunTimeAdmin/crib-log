@@ -39,3 +39,7 @@ witness witness.navigli.sunlight.geomys.org ed25519:dcbf728e02d479f5a7e20dc09adf
 Check each key against its operator's own page before you put it in a policy. A cosignature from one of these says the checkpoint extends the last one that witness saw. `crib verify --log` checks for itself that every document is published. Don't let `log-fresh` pass on these witnesses alone, since anyone can have them refresh an old copy.
 
 To witness this log by pull request instead, see [WITNESS.md](WITNESS.md).
+
+## Licence
+
+[Apache License 2.0](LICENSE), the same as the code and test vectors in [cribprotocol](https://github.com/RunTimeAdmin/cribprotocol).
